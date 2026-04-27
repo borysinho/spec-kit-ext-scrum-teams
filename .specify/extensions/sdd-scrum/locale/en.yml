@@ -1,0 +1,127 @@
+# English Vocabulary & Strings for SDD-SCRUM Extension
+# Used for all prompts, templates, and UI elements
+
+# Core Terminology
+terminology:
+  gate: "Gate"
+  gates: "Gates"
+  approval: "Approval"
+  backlog: "Backlog"
+  sprint: "Sprint"
+  specification: "Specification"
+  spec: "Spec"
+  implementation: "Implementation"
+  requirement: "Requirement"
+  design: "Design"
+  task: "Task"
+  tasks: "Tasks"
+  wave: "Wave"
+  boundary: "Boundary"
+  boundaries: "Boundaries"
+  ceremony: "Ceremony"
+  constitution: "Constitution"
+
+# Roles (SCRUM + SDD)
+roles:
+  product_architect: "Product Architect"
+  product_builder: "Product Builder"
+  product_builders: "Product Builders"
+  agile_enabler: "Agile Enabler"
+  stakeholder: "Stakeholder"
+
+# Phases (SDD 4-phase model)
+phases:
+  phase_1: "Phase 1: Requirements"
+  phase_2: "Phase 2: Design"
+  phase_3: "Phase 3: Tasks"
+  phase_4: "Phase 4: Implementation"
+
+# Gates
+gate_1: "Gate 1: Requirements Approval"
+gate_2: "Gate 2: Design Approval"
+gate_3: "Gate 3: Tasks Approval"
+gate_review: "Final Review: Implementation"
+
+# Backlog Types
+backlog_type_a: "Type A - Specs to Create"
+backlog_type_b: "Type B - Approved Specs Ready"
+
+# Boundary Rules
+always: "Always"
+ask_first: "Ask First"
+never: "Never"
+
+# Ceremony Names
+sprint_planning: "Sprint Planning"
+daily_scrum: "Daily Scrum"
+sprint_review: "Sprint Review"
+retrospective: "Retrospective"
+
+# Command Descriptions
+commands:
+  constitution_scrum: "Setup SCRUM roles and SDD phases"
+  gates: "Manage approval gates with blocking logic"
+  backlog: "Track dual backlog (Type A/B specs)"
+  boundaries: "Define autonomous decision rules"
+  waves: "Organize tasks into parallel waves"
+  sprint_sync: "SCRUM ceremony integration"
+  anti_pattern_check: "Detect SDD anti-patterns"
+
+# Anti-patterns
+anti_patterns:
+  over_specification: "Over-specification"
+  zombie_documentation: "Zombie Documentation"
+  specification_theater: "Specification Theater"
+  sdd_as_control: "SDD as Control"
+  markdown_infinity: "Markdown Infinity"
+  fake_agile: "Fake Agile"
+
+# Messages
+messages:
+  welcome: "🌱 SDD-SCRUM Extension loaded. Ready to enhance your Spec-Driven Development workflow in SCRUM."
+  setup_required: "⚠️  Please run `/speckit.constitution-scrum` to setup SCRUM roles first."
+  gate_blocked: "🔒 Cannot advance: Gate %{gate} not approved yet."
+  gate_approved: "✅ Gate %{gate} approved by %{approver}."
+  gate_rejected: "❌ Gate %{gate} rejected. Please address feedback and resubmit."
+  backlog_synced: "🔄 Backlog synced from Notion (%{count} items)."
+  waves_organized: "🌊 Tasks organized into %{wave_count} waves for parallelization."
+  anti_pattern_detected: "⚠️  Anti-pattern detected: %{pattern}. See report for details."
+
+# Question Prompts
+prompts:
+  backlog_type: "What type of backlog item is this?"
+  gate_owner: "Who should approve this gate?"
+  gate_sla: "What is the SLA for review? (hours)"
+  boundary_decision: "Is this decision Always allowed, Ask First, or Never allowed?"
+  wave_dependencies: "Which tasks does this depend on?"
+  ceremony_notes: "Any notes or action items from this ceremony?"
+
+# Status Values
+statuses:
+  pending: "Pending"
+  in_review: "In Review"
+  approved: "Approved"
+  rejected: "Rejected"
+  completed: "Completed"
+
+# Help Text
+help:
+  gates_intro: "Gates are approval checkpoints between SDD phases. Each gate requires specific role approval."
+  boundaries_intro: "Boundaries define agent autonomy rules: Always (routine), Ask First (high-impact), Never (prohibited)."
+  waves_intro: "Waves organize parallel task execution. Tasks in the same wave can run simultaneously."
+  anti_pattern_intro: "Anti-patterns are common SDD mistakes. Detection helps maintain process quality."
+
+# Template Headers
+templates:
+  spec_header: "# Specification"
+  design_header: "# Technical Design"
+  tasks_header: "## Breakdown into Tasks"
+  implementation_header: "## Implementation Results"
+
+# Metrics & Reporting
+reporting:
+  gate_health: "Gate Health"
+  spec_quality: "Specification Quality"
+  process_calibration: "Process Calibration"
+  team_velocity: "Team Velocity"
+  spec_adherence: "Spec Adherence"

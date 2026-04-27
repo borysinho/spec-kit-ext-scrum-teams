@@ -1,0 +1,205 @@
+# Autonomous Decision Boundaries
+
+Define which decisions agents can make autonomously vs. which require human review.
+
+**System**: Always / Ask First / Never
+
+---
+
+## Decision Rules by Category
+
+### Code Structure & Naming
+
+| Decision Type | Rule | Reason |
+|---|---|---|
+| Variable naming conventions | **Always** | Follows linter/prettier rules automatically |
+| Function naming (public APIs) | **Ask First** | Impacts interface contracts |
+| File organization & folder structure | **Ask First** | Affects codebase discoverability |
+| Code style formatting | **Always** | Automated via formatter |
+| Comment clarity & documentation | **Always** | Improves code readability |
+
+---
+
+### Technical Implementation Details
+
+| Decision Type | Rule | Reason |
+|---|---|---|
+| Algorithm selection for sorting/searching | **Ask First** | Performance implications |
+| Data structure choice (array vs set vs map) | **Ask First** | Memory/performance trade-offs |
+| Synchronous vs asynchronous execution | **Ask First** | Affects user experience, error handling |
+| Retry logic parameters (max retries, backoff) | **Ask First** | Impacts system resilience |
+| Caching strategy | **Ask First** | Affects performance and cache invalidation |
+| Error messages content | **Always** | Improves UX clarity |
+
+---
+
+### Architecture & Integration Points
+
+| Decision Type | Rule | Reason |
+|---|---|---|
+| API endpoint design (GET/POST/PUT/DELETE) | **Ask First** | Critical for system contracts |
+| Database schema changes | **Never** | High-impact, requires migration planning |
+| Authentication/authorization implementation | **Never** | Security-critical |
+| External service integration | **Ask First** | Affects system dependencies |
+| Message queue/event bus implementation | **Ask First** | System-wide implications |
+| Microservice boundaries | **Never** | Architecture decision, team decision |
+
+---
+
+### Security & Compliance
+
+| Decision Type | Rule | Reason |
+|---|---|---|
+| Input validation & sanitization | **Never** | Security requirement, non-negotiable |
+| Encryption of sensitive data | **Never** | Compliance requirement |
+| Audit logging | **Never** | Required for accountability |
+| Access control enforcement | **Never** | Security-critical |
+| Data retention policies | **Never** | Compliance/legal requirement |
+| GDPR/privacy handling | **Never** | Regulatory compliance |
+
+---
+
+### Testing & Quality
+
+| Decision Type | Rule | Reason |
+|---|---|---|
+| Test case coverage (normal cases) | **Always** | Standard happy path testing |
+| Edge case testing | **Ask First** | May require product input on criticality |
+| Performance optimization | **Ask First** | May change behavior/UX |
+| Refactoring existing code | **Ask First** | May introduce regressions |
+| Dependency updates | **Ask First** | Security/compatibility implications |
+
+---
+
+### Performance & Optimization
+
+| Decision Type | Rule | Reason |
+|---|---|---|
+| Database query optimization | **Ask First** | May affect data consistency |
+| Caching strategy | **Ask First** | Must align with business requirements |
+| Bundle size optimization | **Ask First** | May affect feature completeness |
+| Memory usage optimization | **Ask First** | May affect real-time behavior |
+
+---
+
+### Third-Party Libraries & Dependencies
+
+| Decision Type | Rule | Reason |
+|---|---|---|
+| Adding new dependency | **Ask First** | License, compatibility, maintenance risk |
+| Pinning dependency versions | **Always** | Security/reproducibility best practice |
+| Upgrading existing dependencies | **Ask First** | May break compatibility |
+| Removing unused dependencies | **Always** | Reduces attack surface |
+
+---
+
+### Product/UX Decisions
+
+| Decision Type | Rule | Reason |
+|---|---|---|
+| UI component choice (Material, Ant Design, custom) | **Ask First** | Affects design consistency |
+| Color scheme / visual hierarchy | **Ask First** | Product decision |
+| User workflow (form step order, etc.) | **Ask First** | UX impact |
+| Error message wording | **Ask First** | User communication |
+| Feature defaults (e.g., "public by default") | **Ask First** | Business logic, user expectations |
+
+---
+
+### DevOps & Deployment
+
+| Decision Type | Rule | Reason |
+|---|---|---|
+| CI/CD pipeline configuration | **Ask First** | Deployment strategy, team consensus |
+| Environment variable naming | **Always** | Follows convention |
+| Docker image optimization | **Always** | Build performance, follows best practices |
+| Database migration scripts | **Ask First** | Data safety, team review |
+| Monitoring & alerting rules | **Ask First** | Team decides on criticality thresholds |
+
+---
+
+## Boundary Rule Examples
+
+### Example 1: Always - Safe Autonomy
+```
+Rule: Variable naming conventions
+Decision: Should we call this `fetchUserData` or `get_user_data`?
+Agent: ✅ Can decide alone (follows existing codebase style)
+```
+
+### Example 2: Ask First - Requires Review
+```
+Rule: API endpoint design
+Decision: Should the endpoint be POST /users or PUT /users/{id}?
+Agent: ⚠️ Must ask first (impacts API contracts)
+Interaction: Agent proposes → Show to Product Architects → Approve/Reject
+```
+
+### Example 3: Never - Prohibited
+```
+Rule: Authentication/authorization
+Decision: Should we skip validation for admin users?
+Agent: 🔒 Never allowed (security risk, automatic rejection)
+```
+
+---
+
+## Configuration
+
+### How to Use This File
+
+1. **Reference During Implementation**: When task prompt mentions a decision, check boundaries
+2. **Add Custom Rules**: Extend table above with your team's specific decisions
+3. **Update Regularly**: Retro item: "Did agent decisions align with boundaries?"
+
+### Customizing for Your Team
+
+Copy this template and modify:
+- Add/remove rules based on team risk tolerance
+- Adjust rule severity based on project phase (strict for production, lenient for MVP)
+- Document reasons for each rule
+
+### Enforcement
+
+- **In Task Prompts**: "See boundaries.yml for autonomous decision rules"
+- **In Code Review**: "Check agent decision against boundaries.yml"
+- **In Retro**: "Did any autonomous decisions cause issues?"
+
+---
+
+## Rule Summary
+
+**Always (Agent has full autonomy)**:
+- Coding conventions, style, formatting
+- Error message clarity
+- Code comments
+- Obvious optimizations
+
+**Ask First (Agent proposes, human approves)**:
+- API design, data structures, algorithms
+- External integrations
+- Architecture decisions within scope
+- Dependency management
+- UX/product decisions
+- Performance optimizations
+
+**Never (Strict prohibition)**:
+- Security measures
+- Authentication/authorization
+- Compliance requirements
+- Data privacy handling
+- Critical business logic
+
+---
+
+## Anti-Pattern: Excessive Boundaries
+
+⚠️ **Warning**: If your boundaries list has 80%+ "Ask First" or "Never" rules, the system is over-restrictive.
+
+**Symptom**: Agent constantly blocked, needing human approval for routine decisions  
+**Fix**: Convert 50% of "Ask First" → "Always", trust agents for well-defined domains
+
+---
+
+**Document Version**: 1.0  
+**Last Updated**: YYYY-MM-DD  
+**Review Schedule**: Every Sprint Retrospective

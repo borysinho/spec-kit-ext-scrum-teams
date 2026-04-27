@@ -1,0 +1,322 @@
+{
+  "name": "Notion Database Setup Guide",
+  "description": "Complete setup for SDD-SCRUM Notion integration",
+  "version": "1.0.0",
+
+  "database_structure": {
+    "name": "SDD-SCRUM Backlog",
+    "properties": [
+      {
+        "name": "Title",
+        "type": "title",
+        "description": "Spec/Feature name (e.g., 'User Authentication')"
+      },
+      {
+        "name": "Phase",
+        "type": "select",
+        "description": "Development phase",
+        "options": [
+          {
+            "name": "1",
+            "color": "red",
+            "description": "Requirements - spec being written"
+          },
+          {
+            "name": "2",
+            "color": "yellow",
+            "description": "Design - technical plan being created"
+          },
+          {
+            "name": "3",
+            "color": "blue",
+            "description": "Tasks - task decomposition done"
+          },
+          {
+            "name": "Approved",
+            "color": "green",
+            "description": "All gates passed, ready for implementation"
+          }
+        ]
+      },
+      {
+        "name": "Gate 1",
+        "type": "checkbox",
+        "description": "Requirements approval (PA review)"
+      },
+      {
+        "name": "Gate 2",
+        "type": "checkbox",
+        "description": "Design approval (PA + PB review)"
+      },
+      {
+        "name": "Gate 3",
+        "type": "checkbox",
+        "description": "Tasks approval (PB review)"
+      },
+      {
+        "name": "Complexity",
+        "type": "select",
+        "options": [
+          {
+            "name": "Low",
+            "color": "green",
+            "description": "1-2 waves, simple logic"
+          },
+          {
+            "name": "Medium",
+            "color": "yellow",
+            "description": "2-3 waves, moderate complexity"
+          },
+          {
+            "name": "High",
+            "color": "red",
+            "description": "3+ waves, complex integration"
+          }
+        ]
+      },
+      {
+        "name": "Assigned To",
+        "type": "people",
+        "description": "Assigned developer/team member"
+      },
+      {
+        "name": "Waves",
+        "type": "text",
+        "description": "Task waves (Wave 1, Wave 2, Wave 3, etc.)"
+      },
+      {
+        "name": "Notes",
+        "type": "rich_text",
+        "description": "Additional notes, implementation details"
+      },
+      {
+        "name": "Created",
+        "type": "created_time",
+        "description": "Auto-populated"
+      },
+      {
+        "name": "Last Modified",
+        "type": "last_edited_time",
+        "description": "Auto-populated"
+      }
+    ]
+  },
+
+  "setup_steps": {
+    "step_1_create_database": {
+      "title": "Create Notion Database",
+      "instructions": [
+        "1. Go to notion.so and log in",
+        "2. Click + New page",
+        "3. Title: 'SDD-SCRUM Backlog'",
+        "4. Type: Database",
+        "5. Choose template: Empty database"
+      ]
+    },
+
+    "step_2_add_properties": {
+      "title": "Add Database Properties",
+      "instructions": [
+        "1. Click + Add a property",
+        "2. Add each property below in order:",
+        "   - Title (default)",
+        "   - Phase (select)",
+        "   - Gate 1 (checkbox)",
+        "   - Gate 2 (checkbox)",
+        "   - Gate 3 (checkbox)",
+        "   - Complexity (select)",
+        "   - Assigned To (people)",
+        "   - Waves (text)",
+        "   - Notes (rich_text)"
+      ]
+    },
+
+    "step_3_setup_phase_options": {
+      "title": "Configure Phase Options",
+      "instructions": [
+        "1. Click 'Phase' column header",
+        "2. Click the gear icon (Settings)",
+        "3. Add Options: 1, 2, 3, Approved",
+        "4. Assign colors: Red, Yellow, Blue, Green"
+      ]
+    },
+
+    "step_4_setup_complexity_options": {
+      "title": "Configure Complexity Options",
+      "instructions": [
+        "1. Click 'Complexity' column header",
+        "2. Click the gear icon (Settings)",
+        "3. Add Options: Low, Medium, High",
+        "4. Assign colors: Green, Yellow, Red"
+      ]
+    },
+
+    "step_5_get_database_url": {
+      "title": "Copy Database URL",
+      "instructions": [
+        "1. Open your SDD-SCRUM Backlog database",
+        "2. Click ... (More actions) menu",
+        "3. Select 'Copy link to database'",
+        "4. Paste in config.yml → notion.database_url"
+      ]
+    },
+
+    "step_6_create_integration": {
+      "title": "Create Notion Integration",
+      "instructions": [
+        "1. Go to notion.so/integrations",
+        "2. Click 'New integration'",
+        "3. Name: 'SDD-SCRUM'",
+        "4. Click 'Submit'",
+        "5. Go to 'Secrets' tab",
+        "6. Copy the Integration Token",
+        "7. Paste in config.yml → notion.api_key"
+      ]
+    },
+
+    "step_7_grant_access": {
+      "title": "Grant Database Access to Integration",
+      "instructions": [
+        "1. Go back to your SDD-SCRUM Backlog database",
+        "2. Click ... (More actions) menu",
+        "3. Select 'Add connections'",
+        "4. Search for 'SDD-SCRUM' integration",
+        "5. Click to add it",
+        "6. Grant 'Can edit' access"
+      ]
+    },
+
+    "step_8_test_connection": {
+      "title": "Test Connection",
+      "instructions": [
+        "1. Run: `specify backlog sync-notion`",
+        "2. Should show: 'Notion sync complete'",
+        "3. Check your Notion database for new entries"
+      ]
+    }
+  },
+
+  "example_workflow": {
+    "description": "Example: Syncing a new spec to Notion",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Create spec locally",
+        "command": "specify specify",
+        "creates": "specification-user-auth.md"
+      },
+      {
+        "step": 2,
+        "action": "Sync to Notion",
+        "command": "specify backlog sync-notion",
+        "result": "Spec appears in Notion database"
+      },
+      {
+        "step": 3,
+        "action": "Gate 1 approval",
+        "command": "specify gates approve user-auth 1",
+        "result": "Gate 1 checkbox updated in Notion"
+      },
+      {
+        "step": 4,
+        "action": "Transition to Type B",
+        "command": "specify backlog transition user-auth",
+        "result": "Phase changes to 'Approved' in Notion"
+      }
+    ]
+  },
+
+  "views_to_create": [
+    {
+      "name": "Type A - In Development",
+      "filter": "Phase is not Approved",
+      "sort": ["Phase asc", "Created desc"],
+      "properties": [
+        "Title",
+        "Phase",
+        "Gate 1",
+        "Gate 2",
+        "Gate 3",
+        "Assigned To"
+      ]
+    },
+    {
+      "name": "Type B - Approved Ready",
+      "filter": "Phase is Approved",
+      "sort": ["Complexity desc", "Created asc"],
+      "properties": ["Title", "Complexity", "Assigned To", "Waves"]
+    },
+    {
+      "name": "Sprint Board",
+      "type": "board",
+      "group_by": "Phase",
+      "description": "Kanban board for current sprint"
+    },
+    {
+      "name": "Team Calendar",
+      "type": "calendar",
+      "by": "Created",
+      "description": "Timeline of spec creation"
+    }
+  ],
+
+  "troubleshooting": {
+    "connection_failed": {
+      "error": "Notion API error: 401",
+      "cause": "Invalid API token",
+      "fix": [
+        "1. Check token is correct in config.yml",
+        "2. Verify integration has database access",
+        "3. Try creating new integration"
+      ]
+    },
+    "database_not_found": {
+      "error": "Notion API error: 404",
+      "cause": "Database URL incorrect or integration doesn't have access",
+      "fix": [
+        "1. Verify database URL copied correctly",
+        "2. Check integration has 'Can edit' access to database",
+        "3. Re-run step 7 (Grant Access)"
+      ]
+    },
+    "sync_loses_data": {
+      "error": "Data disappeared after sync",
+      "cause": "Bidirectional sync conflict",
+      "fix": [
+        "1. Notion is source of truth (last sync wins)",
+        "2. Keep local backlog-dual.md as backup",
+        "3. Check Notion database for data"
+      ]
+    }
+  },
+
+  "advanced_features": {
+    "auto_sync": {
+      "description": "Automatic sync every 30 minutes",
+      "config": "notion.sync.auto_sync_interval_minutes: 30",
+      "enable": "Set to > 0, disable with 0"
+    },
+    "gate_comments": {
+      "description": "Gate approvals appear as Notion comments",
+      "example": "Gate 1 approved by Alice\nRequirements clear and well-defined"
+    },
+    "wave_tracking": {
+      "description": "Link Notion specs to wave planning",
+      "example": "Wave 1: T1, T2, T3 | Wave 2: T4, T5"
+    },
+    "assignee_notifications": {
+      "description": "Notify assigned developers when Phase changes",
+      "note": "Manual notifications (Notion doesn't auto-notify on field change)"
+    }
+  },
+
+  "database_export": {
+    "description": "Export database as CSV/JSON for backup",
+    "steps": [
+      "1. In Notion database, click ... menu",
+      "2. Select 'Export'",
+      "3. Choose format (CSV or JSON)",
+      "4. Save backup file"
+    ]
+  }
+}

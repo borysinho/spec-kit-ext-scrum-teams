@@ -1,0 +1,58 @@
+{
+  "$schema": "https://spec-kit.dev/schemas/hook.schema.json",
+  "hook": "on-tasks",
+  "description": "Triggered after /speckit.tasks runs (tasks decomposed)",
+
+  "trigger": {
+    "event": "tasks-created",
+    "file_pattern": "tasks-*.md"
+  },
+
+  "actions": [
+    {
+      "action": "suggest-wave-organization",
+      "description": "Automatically organize tasks into waves based on dependencies",
+      "execute": {
+        "type": "javascript",
+        "script": "hooks/handlers/organize-waves.js"
+      },
+      "output": "waves-suggested.md"
+    },
+    {
+      "action": "detect-dependencies",
+      "description": "Extract task dependencies to identify critical path",
+      "creates": ["dependency-graph.json", "critical-path.md"]
+    },
+    {
+      "action": "calculate-parallelization",
+      "description": "Calculate speedup potential and estimate parallel execution time",
+      "example": "6 hours sequential → 4 hours parallel = 1.5x faster",
+      "output_to": "waves-suggested.md"
+    },
+    {
+      "action": "verify-against-boundaries",
+      "description": "Check if tasks violate any Never boundaries",
+      "validation": "Warn if any task is marked 'Ask First' but should be 'Never'"
+    },
+    {
+      "action": "generate-agent-assignments",
+      "description": "Suggest agent assignments per wave based on complexity and availability",
+      "output": "agent-assignments.md"
+    },
+    {
+      "action": "create-wave-execution-plan",
+      "description": "Generate ready-to-execute wave plan with timelines",
+      "links_to": "specify waves plan"
+    }
+  ],
+
+  "post_actions": [
+    {
+      "description": "Suggest wave review",
+      "prompt": {
+        "question": "Wave plan ready. Review suggested plan?",
+        "offer": "$ specify waves plan"
+      }
+    }
+  ]
+}

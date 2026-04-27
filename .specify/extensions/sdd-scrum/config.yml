@@ -1,0 +1,263 @@
+# SDD-SCRUM Extension Configuration
+# Customize this file for your team and project
+
+project:
+  name: "My SDD-SCRUM Project"
+  description: "Small team SDD-driven development with SCRUM ceremonies"
+  version: "1.0.0"
+  created_date: "2024-01-01"
+
+# Team Configuration
+team:
+  size: 3 # 2-5 people
+
+  # Role Assignments
+  product_architect:
+    name: "Alice"
+    email: "alice@team.com"
+    availability_hours: 40
+    timezone: "UTC-5"
+
+  product_builders:
+    - name: "Bob"
+      email: "bob@team.com"
+      availability_hours: 40
+      timezone: "UTC-5"
+    - name: "Carol"
+      email: "carol@team.com"
+      availability_hours: 40
+      timezone: "UTC-5"
+
+  agile_enabler:
+    name: "David"
+    email: "david@team.com"
+    availability_hours: 20 # Part-time facilitator role
+    timezone: "UTC-5"
+
+  stakeholders:
+    - name: "Executive Sponsor"
+      email: "sponsor@company.com"
+      participation: "Sprint Reviews only"
+
+# Sprint Configuration
+sprint:
+  duration_weeks: 2
+  start_day: "Monday"
+  start_time: "09:00"
+  timezone: "UTC-5"
+
+# Gate SLA Configuration (for small teams, aggressive timelines)
+gates:
+  gate_1_requirements:
+    owner: "product_architect"
+    sla_hours: 4 # Startup profile (aggressive)
+    escalation_hours: 6
+    description: "Are we solving the right problem? (requirements validation)"
+
+  gate_2_design:
+    owner: "product_architect,product_builders"
+    sla_hours: 4
+    escalation_hours: 6
+    description: "Is this viable and coherent? (technical design validation)"
+
+  gate_3_tasks:
+    owner: "product_builders"
+    sla_hours: 2
+    escalation_hours: 4
+    description: "Will these tasks produce the design? (task decomposition validation)"
+
+  final_review_implementation:
+    owner: "product_builders"
+    sla_hours: 4
+    escalation_hours: 6
+    description: "Does code match spec? (implementation-spec fidelity check)"
+
+# Ceremony Schedule
+ceremonies:
+  sprint_planning:
+    day: "Monday"
+    time: "09:00"
+    duration_minutes: 90
+    format: "synchronous"
+
+  daily_scrum:
+    day: "Every weekday"
+    time: "09:30"
+    duration_minutes: 15
+    format: "async" # Use template form, not meetings (for small teams)
+    async_deadline: "14:00"
+
+  sprint_review:
+    day: "Friday"
+    time: "15:00"
+    duration_minutes: 60
+    format: "synchronous"
+    attendees: "team,stakeholders"
+
+  retrospective:
+    day: "Friday"
+    time: "16:00"
+    duration_minutes: 60
+    format: "synchronous"
+    attendees: "team"
+
+# Backlog Configuration
+backlog:
+  dual_tracking_enabled: true # Type A (specs in dev) + Type B (approved ready)
+  target_a_to_b_ratio: "1:2" # For every 1 Type A, aim for 2 Type B ready
+  min_type_b_capacity: 3 # Always have 3+ specs approved for sprints
+  refresh_cadence: "weekly" # Backlog health check frequency
+
+# Boundary Configuration (Autonomy Rules)
+boundaries:
+  profile: "startup" # Options: startup, balanced, enterprise
+  # startup: More Always (trust agents), fewer Ask First
+  # balanced: Mix of Always and Ask First
+  # enterprise: More Ask First and Never (strict control)
+
+  auto_load_on_specify: true # Apply boundaries when creating specs
+
+# Notion Integration (Optional)
+notion:
+  enabled: false # Set to true and fill below if using Notion
+  database_url: "" # Copy from Notion database URL
+  api_key: "" # Notion integration token
+
+  # Sync Configuration
+  sync:
+    backlog_enabled: true # Sync backlog with Notion
+    gates_enabled: true # Sync gate approvals
+    sprint_enabled: true # Sync sprint board
+    auto_sync_interval_minutes: 30 # Automatic bidirectional sync
+
+  # Database Field Mappings
+  fields:
+    spec_title: "Title"
+    spec_phase: "Phase" # 1, 2, 3, Approved
+    spec_gates_approved: "Gates Passed"
+    spec_complexity: "Complexity"
+    assigned_builder: "Assigned To"
+
+# GitHub Integration (Optional)
+github:
+  enabled: false
+  repository: "owner/repo"
+  labels_sdd:
+    phase_1: "spec-phase-1"
+    phase_2: "spec-phase-2"
+    phase_3: "spec-phase-3"
+    phase_4: "spec-phase-4"
+    gate_pending: "gate-pending"
+    gate_approved: "gate-approved"
+    gate_rejected: "gate-rejected"
+
+# Spec Templates Configuration
+templates:
+  specification:
+    default_length_words: 400-500 # Target length (avoid over-spec)
+    max_length_words: 800 # Hard limit (anti-pattern warning)
+    include_acceptance_criteria: true
+    include_user_stories: true
+
+  plan:
+    include_architecture_diagram: true
+    include_spike_assessment: true
+
+  tasks:
+    group_by_wave: true # Organize tasks into parallel waves
+    estimate_format: "hours" # Story points or hours
+
+# Reporting & Metrics
+metrics:
+  track_velocity: true # Velocity (features per sprint)
+  track_gate_sla: true # Gate approval time compliance
+  track_spec_fidelity: true # % implementation matches spec
+  track_anti_patterns: true # Detect over-spec, zombie docs, etc.
+
+  # Define target metrics
+  targets:
+    gate_1_sla_compliance: "90%" # On-time approvals
+    gate_2_sla_compliance: "85%"
+    gate_3_sla_compliance: "95%"
+    final_review_compliance: "80%"
+    spec_fidelity: "90%" # Implementation matches spec
+    velocity_consistency: "±15%" # Sprint-to-sprint variance
+
+# Locale Configuration (Bilingual)
+locale:
+  default: "en" # English
+  supported:
+    - "en" # English
+    - "es" # Spanish (Español)
+
+  # UI Language
+  ui_language: "en"
+
+  # Documentation Language
+  documentation_language: "en"
+  generate_spanish_templates: false # Generate Spanish versions alongside English
+
+# Anti-Pattern Detection
+anti_patterns:
+  enabled: true
+  detection_rules:
+    over_specification:
+      line_count_threshold: 600 # Lines
+      sections_threshold: 5 # Number of major sections
+
+    zombie_documentation:
+      inactivity_days: 60 # Not read/modified in X days
+
+    specification_theater:
+      review_time_threshold_minutes: 15
+      approval_rate_threshold: 95 # % (100% = all pass, no real critique)
+
+    sdd_as_control:
+      ask_first_threshold: 50 # % of boundaries that are Ask First
+      never_threshold: 20 # % of boundaries that are Never
+
+    markdown_infinity:
+      line_count_threshold: 800
+      subsection_threshold: 5
+
+    fake_agile:
+      keywords: ["implement", "add", "create", "fix", "update"] # Technical, not user behavior
+
+# Tool Integration
+tools:
+  copilot:
+    enabled: true
+    model: "gpt-4"
+
+  cursor:
+    enabled: false
+    model: "claude-opus"
+
+  devin:
+    enabled: false
+
+# Advanced Options
+advanced:
+  version_control:
+    auto_commit: false # Auto-commit gate approvals
+    commit_template: "Gate #{gate}: {decision} by {approver}"
+
+  notifications:
+    gate_pending: true # Notify when gate expires
+    gate_approved: true # Notify when gate approved
+    gate_rejected: true # Notify when spec rejected
+    sprint_planning: true # Reminder before ceremonies
+
+  # Debug & Logging
+  debug:
+    verbose_logging: false
+    log_file: ".specify/logs/sdd-scrum.log"
+
+# Workspace Overrides (Project-Level Customization)
+# Uncomment and customize for your specific project needs:
+#
+# overrides:
+#   myproject:
+#     gate_1_sla_hours: 2           # More aggressive for this project
+#     team_size: 2                   # Override to 2-person team
+#     sprint_duration_weeks: 1       # Weekly sprints for this project

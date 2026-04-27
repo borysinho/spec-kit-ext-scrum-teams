@@ -1,0 +1,229 @@
+---
+# SDD-SCRUM Extension for Spec-Kit
+# Integrates Spec-Driven Development with SCRUM methodology
+# Enables small teams (2-5 people) to manage AI-assisted development with approval gates,
+# dual backlogs, autonomous boundaries, and task parallelization
+
+name: sdd-scrum
+version: 1.0.0
+description: "SDD-SCRUM Integration - Adapt Spec-Driven Development for SCRUM teams with AI agents"
+author: "SDD-SCRUM Contributors"
+homepage: "https://github.com/spec-kit/sdd-scrum-extension"
+repository: "https://github.com/spec-kit/sdd-scrum-extension"
+license: MIT
+
+# Supported Spec-Kit versions
+speckit:
+  min_version: "1.0.0"
+  tested_versions:
+    - "1.0.0"
+    - "1.1.0"
+
+# Supported AI agents (30+ agents from spec-kit ecosystem)
+agents:
+  - copilot # GitHub Copilot
+  - cursor # Cursor IDE
+  - claude # Claude (Anthropic)
+  - claude-web # Claude Web
+  - devin # Devin (Cognition)
+  - cody # Cody (Sourcegraph)
+  - aider # Aider
+  - openai # OpenAI (ChatGPT, GPT-4)
+  - windsurf # Windsurf (Codeium)
+  - kiro # AWS Kiro
+  - o1 # OpenAI o1
+  - "any" # Works with any spec-kit compatible agent
+
+# Extension type: process (workflow orchestration) + integration (SCRUM ceremonies)
+type:
+  - process
+  - integration
+
+# Extension effect: Read+Write (modifies specs, creates artifacts)
+effect: read+write
+
+# Core commands (7 primary + optional)
+commands:
+  # Primary commands (required)
+  constitution-scrum:
+    alias: "cs"
+    description: "Setup SCRUM roles (Product Architect, Product Builders, Agile Enabler) and approval gates registry"
+    enabled: true
+
+  gates:
+    alias: "g"
+    description: "Manage approval gates (1-3 + Final Review) with owner, SLA, and blocking logic"
+    enabled: true
+
+  backlog:
+    alias: "b"
+    description: "Manage dual backlog: Type A (specs to create) and Type B (approved specs ready to implement)"
+    enabled: true
+
+  boundaries:
+    alias: "bd"
+    description: "Define autonomous decision rules: Always / Ask First / Never"
+    enabled: true
+
+  waves:
+    alias: "w"
+    description: "Organize tasks into parallel waves by dependency for maximum agent parallelization"
+    enabled: true
+
+  sprint-sync:
+    alias: "ss"
+    description: "SCRUM ceremony integration: sprint-planning, daily-check, sprint-review, retro-check"
+    enabled: true
+
+  anti-pattern-check:
+    alias: "ap"
+    description: "Detect 6 anti-patterns: over-spec, zombie docs, theater, SDD-as-control, markdown-infinity, fake-agile"
+    enabled: true
+
+# Templates
+templates:
+  - name: "constitution-scrum.md"
+    description: "SCRUM roles + SDD phase mapping + responsibilities"
+    type: markdown
+    bilingual: true
+
+  - name: "gates-registry.json"
+    description: "Gate tracking schema (owner, SLA, status, blockers)"
+    type: json
+    bilingual: false
+
+  - name: "backlog-dual.md"
+    description: "Dual backlog view (Type A/B specs with sync points)"
+    type: markdown
+    bilingual: true
+
+  - name: "boundaries.yml"
+    description: "Autonomy rules (Always/Ask First/Never) for agents"
+    type: yaml
+    bilingual: true
+
+  - name: "waves.md"
+    description: "Task dependency graph and parallelization plan"
+    type: markdown
+    bilingual: true
+
+  - name: "sprint-planning.md"
+    description: "Sprint Planning ceremony: dual backlog selection, dual estimation"
+    type: markdown
+    bilingual: true
+
+  - name: "daily-check.md"
+    description: "Daily Scrum: spec status, implementation results, deviations"
+    type: markdown
+    bilingual: true
+
+  - name: "sprint-review.md"
+    description: "Sprint Review: showcase specs + code to stakeholders"
+    type: markdown
+    bilingual: true
+
+  - name: "retro-check.md"
+    description: "Retrospective: spec quality, gate effectiveness, process calibration"
+    type: markdown
+    bilingual: true
+
+  - name: "anti-pattern-report.md"
+    description: "Detection findings: 6 anti-patterns with severity + recommendations"
+    type: markdown
+    bilingual: true
+
+# Localization
+locales:
+  - code: en
+    name: English
+    file: locale/en.yml
+
+  - code: es
+    name: Español
+    file: locale/es.yml
+
+# Configuration
+config:
+  file: config.yml
+  schema: schema/config.schema.json
+
+# Integrations
+integrations:
+  notion:
+    enabled: true
+    description: "Notion API integration for backlog sync (read/write)"
+    version: "1.0.0"
+    requires:
+      - "notion-client"
+    config_file: integrations/notion/config-template.json
+
+  github:
+    enabled: false
+    description: "GitHub Issues integration (planned for v1.1)"
+    version: "1.1.0+"
+
+  jira:
+    enabled: false
+    description: "JIRA integration (planned for v2.0)"
+    version: "2.0.0+"
+
+# Hooks (event handlers)
+hooks:
+  - event: "on-constitution"
+    description: "Offer SCRUM roles extension after /speckit.constitution"
+
+  - event: "on-specify"
+    description: "Ask for backlog type (Type A/B) when creating spec"
+
+  - event: "on-tasks"
+    description: "Suggest wave organization when creating tasks"
+
+  - event: "on-implement"
+    description: "Enforce atomic commits (one per task) during implementation"
+
+# Keywords for discovery
+keywords:
+  - "SCRUM"
+  - "SDD"
+  - "Spec-Driven Development"
+  - "Agile"
+  - "AI-assisted development"
+  - "approval gates"
+  - "dual backlog"
+  - "boundaries"
+  - "task waves"
+
+# Team size targets
+targets:
+  - team_size: "2-5"
+    description: "Small SCRUM teams - Startups, MVPs"
+    profile: "startup"
+
+  - team_size: "5-15"
+    description: "Medium SCRUM teams"
+    profile: "scaled-startup"
+
+  - team_size: "15+"
+    description: "Large SCRUM teams"
+    profile: "metrics-driven"
+
+# Dependencies
+dependencies:
+  - name: "spec-kit"
+    version: ">=1.0.0"
+  - name: "notion-client"
+    version: ">=2.2.0"
+    optional: true
+    description: "Required only if using Notion integration"
+
+# Change log
+changelog:
+  - version: "1.0.0"
+    date: "2026-04-27"
+    changes:
+      - "Initial release"
+      - "7 core commands (constitution-scrum, gates, backlog, boundaries, waves, sprint-sync, anti-pattern-check)"
+      - "4 SCRUM ceremonies (planning, daily, review, retro)"
+      - "Full bilingual support (English/Spanish)"
+      - "Notion integration for backlog sync"
+      - "Anti-pattern detection (6 patterns)"

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://spec-kit.dev/schemas/hook.schema.json",
+  "hook": "on-constitution",
+  "description": "Triggered after /speckit.constitution-scrum runs",
+
+  "trigger": {
+    "event": "constitution-created",
+    "files_created": [
+      "constitution-scrum.md",
+      "gates-registry.json",
+      "config.yml"
+    ]
+  },
+
+  "actions": [
+    {
+      "action": "create-gates-registry",
+      "description": "Initialize gates-registry.json if not already created",
+      "execute": {
+        "type": "javascript",
+        "script": "hooks/handlers/init-gates-registry.js"
+      }
+    },
+    {
+      "action": "validate-team-config",
+      "description": "Verify team configuration (all roles assigned, no conflicts)",
+      "execute": {
+        "type": "javascript",
+        "script": "hooks/handlers/validate-config.js"
+      }
+    },
+    {
+      "action": "create-team-directory",
+      "description": "Generate team directory from constitution",
+      "output": "TEAM_DIRECTORY.md"
+    },
+    {
+      "action": "setup-first-sprint",
+      "description": "Create initial sprint board and ceremony schedule",
+      "output": "sprint-1-planning.md"
+    },
+    {
+      "action": "notify-team",
+      "description": "Send initialization notification to team",
+      "message": "✅ SDD-SCRUM initialized! Team constitution created. Review constitution-scrum.md and update config.yml for your team."
+    }
+  ],
+
+  "post_actions": [
+    {
+      "description": "Suggest next steps",
+      "print": [
+        "",
+        "═══════════════════════════════════════════════════════",
+        "✅ SDD-SCRUM Project Initialized",
+        "═══════════════════════════════════════════════════════",
+        "",
+        "📋 Next Steps:",
+        "",
+        "1. Review constitution-scrum.md",
+        "   $ cat constitution-scrum.md",
+        "",
+        "2. Customize config.yml for your team",
+        "   $ vim config.yml",
+        "",
+        "3. Define autonomy boundaries",
+        "   $ specify boundaries init",
+        "",
+        "4. Start first sprint planning",
+        "   $ specify sprint-sync sprint-planning",
+        "",
+        "═══════════════════════════════════════════════════════"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+# Vocabulario en Español para Extensión SDD-SCRUM
+# Usado en prompts, templates y elementos UI
+
+# Terminología Core
+terminology:
+  gate: "Puerta"
+  gates: "Puertas"
+  approval: "Aprobación"
+  backlog: "Backlog"
+  sprint: "Sprint"
+  specification: "Especificación"
+  spec: "Spec"
+  implementation: "Implementación"
+  requirement: "Requisito"
+  design: "Diseño"
+  task: "Tarea"
+  tasks: "Tareas"
+  wave: "Oleada"
+  boundary: "Límite"
+  boundaries: "Límites"
+  ceremony: "Ceremonia"
+  constitution: "Constitución"
+
+# Roles (SCRUM + SDD)
+roles:
+  product_architect: "Arquitecto de Producto"
+  product_builder: "Constructor de Producto"
+  product_builders: "Constructores de Producto"
+  agile_enabler: "Facilitador Ágil"
+  stakeholder: "Parte Interesada"
+
+# Fases (Modelo SDD de 4 fases)
+phases:
+  phase_1: "Fase 1: Requisitos"
+  phase_2: "Fase 2: Diseño"
+  phase_3: "Fase 3: Tareas"
+  phase_4: "Fase 4: Implementación"
+
+# Puertas
+gate_1: "Puerta 1: Aprobación de Requisitos"
+gate_2: "Puerta 2: Aprobación de Diseño"
+gate_3: "Puerta 3: Aprobación de Tareas"
+gate_review: "Revisión Final: Implementación"
+
+# Tipos de Backlog
+backlog_type_a: "Tipo A - Specs por Crear"
+backlog_type_b: "Tipo B - Specs Aprobadas Listas"
+
+# Reglas de Límites
+always: "Siempre"
+ask_first: "Consultar Primero"
+never: "Nunca"
+
+# Nombres de Ceremonias
+sprint_planning: "Planificación de Sprint"
+daily_scrum: "Daily Scrum"
+sprint_review: "Revisión de Sprint"
+retrospective: "Retrospectiva"
+
+# Descripciones de Comandos
+commands:
+  constitution_scrum: "Configurar roles SCRUM y fases SDD"
+  gates: "Gestionar puertas de aprobación con lógica de bloqueo"
+  backlog: "Seguimiento dual de backlog (specs Tipo A/B)"
+  boundaries: "Definir reglas de decisión autónoma"
+  waves: "Organizar tareas en oleadas paralelas"
+  sprint_sync: "Integración de ceremonias SCRUM"
+  anti_pattern_check: "Detectar anti-patrones SDD"
+
+# Anti-patrones
+anti_patterns:
+  over_specification: "Sobre-especificación"
+  zombie_documentation: "Documentación Zombi"
+  specification_theater: "Teatro de Especificación"
+  sdd_as_control: "SDD como Control"
+  markdown_infinity: "Markdown Infinito"
+  fake_agile: "Falso Ágil"
+
+# Mensajes
+messages:
+  welcome: "🌱 Extensión SDD-SCRUM cargada. Lista para mejorar tu flujo Spec-Driven en SCRUM."
+  setup_required: "⚠️  Por favor ejecuta `/speckit.constitution-scrum` para configurar roles SCRUM primero."
+  gate_blocked: "🔒 No puedes avanzar: Puerta %{gate} aún no está aprobada."
+  gate_approved: "✅ Puerta %{gate} aprobada por %{approver}."
+  gate_rejected: "❌ Puerta %{gate} rechazada. Por favor aborda los comentarios y reenvía."
+  backlog_synced: "🔄 Backlog sincronizado desde Notion (%{count} ítems)."
+  waves_organized: "🌊 Tareas organizadas en %{wave_count} oleadas para paralelización."
+  anti_pattern_detected: "⚠️  Anti-patrón detectado: %{pattern}. Ver informe para detalles."
+
+# Prompts de Preguntas
+prompts:
+  backlog_type: "¿Qué tipo de ítem de backlog es este?"
+  gate_owner: "¿Quién debería aprobar esta puerta?"
+  gate_sla: "¿Cuál es el SLA para revisión? (horas)"
+  boundary_decision: "¿Esta decisión es Siempre permitida, Consultar Primero, o Nunca?"
+  wave_dependencies: "¿De qué tareas depende esta?"
+  ceremony_notes: "¿Algún apunte o punto de acción de esta ceremonia?"
+
+# Valores de Estado
+statuses:
+  pending: "Pendiente"
+  in_review: "En Revisión"
+  approved: "Aprobado"
+  rejected: "Rechazado"
+  completed: "Completado"
+
+# Texto de Ayuda
+help:
+  gates_intro: "Las Puertas son puntos de aprobación entre fases SDD. Cada Puerta requiere aprobación de rol específico."
+  boundaries_intro: "Los Límites definen reglas de autonomía de agentes: Siempre (rutinario), Consultar Primero (alto impacto), Nunca (prohibido)."
+  waves_intro: "Las Oleadas organizan ejecución paralela de tareas. Tareas en la misma Oleada pueden ejecutarse simultáneamente."
+  anti_pattern_intro: "Los anti-patrones son errores SDD comunes. La detección ayuda a mantener calidad del proceso."
+
+# Encabezados de Template
+templates:
+  spec_header: "# Especificación"
+  design_header: "# Diseño Técnico"
+  tasks_header: "## Desglose en Tareas"
+  implementation_header: "## Resultados de Implementación"
+
+# Métricas & Reportes
+reporting:
+  gate_health: "Salud de Puertas"
+  spec_quality: "Calidad de Especificación"
+  process_calibration: "Calibración de Proceso"
+  team_velocity: "Velocidad del Equipo"
+  spec_adherence: "Adherencia a Spec"

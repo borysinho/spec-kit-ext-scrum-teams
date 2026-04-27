@@ -1,0 +1,94 @@
+{
+  "$schema": "https://spec-kit.dev/schemas/hook.schema.json",
+  "hook": "on-implement",
+  "description": "Triggered after /speckit.implement runs (agent implementation starts)",
+
+  "trigger": {
+    "event": "implementation-started",
+    "precondition": "All gates (1-3) approved + final-review-ready"
+  },
+
+  "actions": [
+    {
+      "action": "verify-gates-approved",
+      "description": "Block if gates not all approved (Gate 1, 2, 3 must be checked)",
+      "condition": "gates_registry.all_gates_passed == true",
+      "on_failure": "Stop - Cannot implement without gate approvals"
+    },
+    {
+      "action": "inject-boundaries-into-agent",
+      "description": "Pass boundaries.yml rules to agent as prompt instructions",
+      "include_in_agent_prompt": "boundaries.yml content"
+    },
+    {
+      "action": "enforce-wave-ordering",
+      "description": "Ensure Wave 1 completes before Wave 2 starts, etc.",
+      "validation": "Block implementation of Wave N if Wave N-1 not complete"
+    },
+    {
+      "action": "create-commit-template",
+      "description": "Require atomic commits per task (one task = one commit)",
+      "commit_format": "[Task-{ID}] {Task-Description}",
+      "example": "[Task-T4] Implement API endpoints for user auth"
+    },
+    {
+      "action": "setup-code-review-gates",
+      "description": "Enable Final Review gate before merge",
+      "triggers_gate": "final_review_implementation"
+    },
+    {
+      "action": "track-spec-fidelity",
+      "description": "Store current spec version hash to check against final code",
+      "output": ".implement/spec-hash-baseline.txt"
+    },
+    {
+      "action": "generate-implementation-checklist",
+      "description": "Create checklist tied to acceptance criteria",
+      "output": "implementation-checklist-[task].md"
+    },
+    {
+      "action": "monitor-agent-autonomy",
+      "description": "Track decisions made by agent vs. human approvals",
+      "log_to": "agent-decision-log.json"
+    }
+  ],
+
+  "blocking_conditions": [
+    {
+      "check": "All gates approved (1, 2, 3)",
+      "message": "Cannot start implementation - gate approvals required"
+    },
+    {
+      "check": "Boundaries defined and loaded",
+      "message": "Cannot start - boundaries.yml not configured"
+    },
+    {
+      "check": "Wave plan exists",
+      "message": "Cannot start - wave plan required (run specify waves plan)"
+    }
+  ],
+
+  "post_implementation": [
+    {
+      "action": "trigger-final-review",
+      "description": "After implementation complete, activate Final Review gate",
+      "checks": [
+        "Code matches spec",
+        "Acceptance criteria met",
+        "Tests passing",
+        "No boundary violations"
+      ]
+    },
+    {
+      "action": "calculate-spec-fidelity",
+      "description": "Compare final code against original spec",
+      "metric": "% implementation matches spec",
+      "store_in": "sprint-metrics.json"
+    },
+    {
+      "action": "archive-agent-decisions",
+      "description": "Save agent decision log for retrospective analysis",
+      "archive": "agent-decision-log.json"
+    }
+  ]
+}

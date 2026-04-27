@@ -1,0 +1,61 @@
+{
+  "$schema": "https://spec-kit.dev/schemas/hook.schema.json",
+  "hook": "on-specify",
+  "description": "Triggered after /speckit.specify runs (new spec created)",
+
+  "trigger": {
+    "event": "spec-created",
+    "file_pattern": "specification-*.md"
+  },
+
+  "actions": [
+    {
+      "action": "ask-backlog-type",
+      "description": "Ask if this is Type A (new spec) or Type B (approved ready)",
+      "prompt": {
+        "question": "What type of spec is this?",
+        "options": [
+          {
+            "value": "A",
+            "label": "Type A - New spec to develop (will go through phases 1-3)"
+          },
+          {
+            "value": "B",
+            "label": "Type B - Already approved, ready to implement (skip to phase 4)"
+          }
+        ],
+        "default": "A"
+      },
+      "output_to": "spec_metadata.type"
+    },
+    {
+      "action": "classify-in-backlog",
+      "description": "Automatically add spec to backlog-dual.md",
+      "execute": {
+        "type": "javascript",
+        "script": "hooks/handlers/classify-in-backlog.js"
+      }
+    },
+    {
+      "action": "apply-boundaries",
+      "description": "Inject boundary rules from boundaries.yml into spec template",
+      "note": "Helps implementer understand autonomy constraints"
+    },
+    {
+      "action": "setup-gate-reminders",
+      "description": "Schedule gate approval reminders based on config SLAs",
+      "example": "Gate 1 due 4 hours from now (config.gates.gate_1_sla_hours)"
+    },
+    {
+      "action": "create-spec-checklist",
+      "description": "Generate pre-submission checklist for spec quality",
+      "output": "spec-checklist-[spec-name].md"
+    }
+  ],
+
+  "metadata": {
+    "adds_to_backlog": true,
+    "requires_gate_review": true,
+    "initial_phase": "1"
+  }
+}
